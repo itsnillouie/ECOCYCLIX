@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Eco Cyclix</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="../map/VMCSS.css" />
+</head>
+<body>
+  <div class="map-wrapper">
+  
+    <div class="map-box">
+      <div id="map"></div>
+    <div class="map-modal-backdrop" id="mapBackdrop"></div>
+
+    </div>
+  </div>
+
+ 
+  <div id="popup" class="custom-popup">
+    <h3 id="popup-title">Parking Slot</h3>
+    <p id="popup-description">Details will appear here.</p>
+  </div>
+
+  <!-- Booking/Reservation Popup -->
+<div id="timeSelectionPopup" class="time-selection-popup">
+  <h3 id="slotDetailsTitle">Slot 1</h3>
+  <p id="slotDetailsStatus">Status: Available</p>
+
+  <!-- Step 1 -->
+  <div id="slotDetailsStep1">
+    <div class="popup-actions">
+      <button id="bookNowButton" onclick="startBooking()">Park Now</button>
+      <button id="reserveNowButton" onclick="startReservation()">Reserve Now</button>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="slotDetailsStep2" style="display: none;">
+    <p id="durationPrompt">Select Duration:</p>
+    <select id="durationDropdown"></select>
+    <div class="popup-actions">
+      <button id="confirmDurationButton" onclick="confirmDuration()">Confirm</button>
+      <button id="cancelDurationButton" onclick="cancelDuration()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+    <!-- Step 3: Choose reservation duration -->
+    <div id="slotDetailsStep3" style="display: none;">
+      <p id="durationPromptReserve">Select Reservation Duration:</p>
+      <select id="durationDropdownReserve"></select>
+      <div class="popup-actions">
+        <button id="confirmReservedSlot" onclick="confirmReservedSlot()">Confirm</button>
+        <button id="cancelReservedSlot" onclick="cancelReservedSlot()">Cancel</button>
+      </div>
+    </div>
+
+    <button id="closeSlotDetails" onclick="closeSlotDetailsPopup()">Close</button>
+  </div>
+
+  <!-- Cancel Reservation -->
+  <div id="cancelReservationPopup" class="time-selection-popup">
+    <h3>Cancel Reservation</h3>
+    <p>Are you sure you want to cancel your reservation?</p>
+    <div class="popup-actions">
+      <button id="confirmCancelReservation" onclick="confirmCancelReservation()">Yes</button>
+      <button id="closeCancelReservation" onclick="closeCancelReservation()">No</button>
+    </div>
+  </div>
+
+  <!-- Booking Details -->
+  <div id="bookingDetailsPopup" class="time-selection-popup">
+    <h3 id="bookingDetailsTitle">Booking Details</h3>
+    <p id="bookingSlotInfo">Slot: N/A</p>
+    <p id="bookingDurationInfo">Duration: N/A</p>
+    <p id="countdownTimer">Time Remaining: N/A</p>
+    <button id="closeBookingDetails" onclick="closeBookingDetailsPopup()">Close</button>
+    <button id="cancelBookingButton" onclick="cancelBooking()">Cancel Booking</button>
+  </div>
+
+  <!-- Reservation Details -->
+  <div id="reservationDetailsPopup" class="time-selection-popup">
+    <h3>Reservation Details</h3>
+    <p id="reservationSlotInfo">Slot: N/A</p>
+    <p id="reservationDurationInfo">Duration: N/A minutes</p>
+    <p id="reservationCountdown">Time Remaining: N/A</p>
+    <div class="popup-actions">
+      <button id="cancelReservationButton" onclick="cancelReservation()">Cancel Reservation</button>
+      <button id="closeReservationDetails" onclick="closeReservationDetails()">Close</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="../map/VMJS.js"></script>
+
+ 
+  <script>
+    function startBooking() {
+      document.getElementById("slotDetailsStep1").style.display = "none";
+      document.getElementById("slotDetailsStep2").style.display = "block";
+
+      const dropdown = document.getElementById("durationDropdown");
+      dropdown.innerHTML = "";
+
+      [1, 2, 3, 6, 8].forEach(hours => {
+        const option = document.createElement("option");
+        option.value = hours;
+        option.textContent = `${hours} hour(s)`;
+        dropdown.appendChild(option);
+      });
+    }
+
+    function confirmDuration() {
+  const selected = document.getElementById("durationDropdown").value;
+  const hours = parseInt(selected);
+  const success = deductPointsForBooking(hours);
+
+  if (success) {
+    alert(`✅ Parking confirmed for ${hours} hour(s).`);
+
+    // ✅ Tell parent page to update points UI
+    window.parent.postMessage({ type: "UPDATE_POINTS" }, "*");
+
+    closeSlotDetailsPopup();
+  } else {
+    alert("❌ Not enough points to book.");
+  }
+}
+
+    function cancelDuration() {
+      document.getElementById("slotDetailsStep2").style.display = "none";
+      document.getElementById("slotDetailsStep1").style.display = "block";
+    }
+
+    function startReservation() {
+      document.getElementById("slotDetailsStep1").style.display = "none";
+      document.getElementById("slotDetailsStep3").style.display = "block";
+
+      const dropdown = document.getElementById("durationDropdownReserve");
+      dropdown.innerHTML = "";
+
+      [5, 10, 15].forEach(minutes => {
+        const option = document.createElement("option");
+        option.value = minutes;
+        option.textContent = `${minutes} minute(s)`;
+        dropdown.appendChild(option);
+      });
+    }
+
+   function confirmReservedSlot() {
+  const selected = document.getElementById("durationDropdownReserve").value;
+  const minutes = parseInt(selected);
+  const success = deductPointsForReservation(minutes);
+
+  if (success) {
+    alert(`✅ Reserved for ${minutes} minutes.`);
+
+    // ✅ Tell parent page to update points UI
+    window.parent.postMessage({ type: "UPDATE_POINTS" }, "*");
+
+    closeSlotDetailsPopup();
+  } else {
+    alert("❌ Not enough points to reserve.");
+  }
+}
+
+    function cancelReservedSlot() {
+      document.getElementById("slotDetailsStep3").style.display = "none";
+      document.getElementById("slotDetailsStep1").style.display = "block";
+    }
+
+    function closeSlotDetailsPopup() {
+      document.getElementById("slotDetailsStep1").style.display = "block";
+      document.getElementById("slotDetailsStep2").style.display = "none";
+      document.getElementById("slotDetailsStep3").style.display = "none";
+      document.getElementById("timeSelectionPopup").style.display = "none";
+    }
+  </script>
+</body>
+</html>

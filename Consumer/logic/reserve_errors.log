@@ -1,0 +1,9 @@
+[16-Oct-2025 22:21:15 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:21:15 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:21:49 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:21:49 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:24:03 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:24:03 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:24:14 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:24:51 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3
+[16-Oct-2025 22:24:51 Europe/Berlin] reserve.php PHP error [8]: session_start(): Ignoring session_start() because a session is already active in C:\xampp\htdocs\ECOCYCLIX\Consumer\includesss\cDatabase.php on line 3

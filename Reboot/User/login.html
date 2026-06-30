@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bicycle Automobile</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- LOGIN SECTION -->
+<section data-page="home" id="home" class="active">
+  <div class="glass">
+    <form onsubmit="handleLogin(event)">
+      <h2>Login</h2>
+      <div class="input-field">
+        <input type="email" id="email" required>
+        <label for="email">Enter your email</label>
+      </div>
+      <div class="input-field">
+        <input type="password" id="password" required>
+        <label for="password">Enter your password</label>
+      </div>
+      <div class="forget">
+        <label for="remember">
+          <input type="checkbox" id="remember"> Remember me
+        </label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <button type="submit">Log In</button>
+      <div class="register">
+        <p>Don't have an account? <a href="#register" data-role="link">Register</a></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- REGISTER SECTION -->
+<section data-page="register" id="register">
+  <div class="glass">
+    <form onsubmit="register(event)">
+      <h2>REGISTER</h2>
+      <p>Please fill in the form below</p>
+      <div class="input-field">
+        <input type="text" id="fullname" required>
+        <label for="fullname">Enter your full name</label>
+      </div>
+      <div class="input-field">
+        <input type="tel" id="phonenumber" required>
+        <label for="phonenumber">Enter your phone number</label>
+      </div>
+      <div class="input-field">
+        <input type="email" id="registerEmail" required>
+        <label for="registerEmail">Enter your email</label>
+      </div>
+      <div class="input-field">
+        <input type="password" id="registerPassword" required>
+        <label for="registerPassword">Enter your password</label>
+      </div>
+      <button type="submit" style="margin-bottom: 10px;">Register</button>
+      <a href="#home" data-role="link" class="button-link">Back to Login</a>
+    </form>
+  </div>
+</section>
+
+  <script src="js/try.js" defer></script>
+</body>
+</html>

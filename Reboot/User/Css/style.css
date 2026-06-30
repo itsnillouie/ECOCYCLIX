@@ -1,0 +1,251 @@
+
+
+/* Import Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@200;300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Open Sans", sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0 10px;
+  font: 1rem/1.6 "Open Sans", sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Smooth scroll for html */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Blurred background image */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: url("https://images.squarespace-cdn.com/content/v1/5bbc6cb393a6324308c958c5/1539182134228-0QQWRWUUFQ7CGSFJ7IA6/Blessed+Rinaldi+Building.jpg?format=1000w"), #000;
+  background-position: center;
+  background-size: cover;
+  z-index: 0;
+}
+
+/* Glassmorphism wrapper */
+.wrapper, .glass {
+  width: 400px;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+/* Form styles */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  color: white;
+  font-weight: bold;
+}
+
+.input-field {
+  position: relative;
+  border-bottom: 2px solid #ccc;
+  margin: 15px 0;
+}
+.input-field label {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 16px;
+  pointer-events: none;
+  transition: 0.15s ease;
+}
+.input-field input {
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fce8e8;
+}
+.input-field input:focus~label,
+.input-field input:valid~label {
+  font-size: 0.8rem;
+  top: 10px;
+  transform: translateY(-120%);
+}
+
+
+/* Links and buttons */
+.forget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 25px 0 35px 0;
+  font-weight: bold;
+  color: #fff;
+}
+.forget a {
+  color: #f8efef;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.forget a:hover {
+  color: #090202;
+  text-decoration: underline;
+}
+#remember {
+  accent-color: #fff;
+}
+.forget label {
+  display: flex;
+  align-items: center;
+}
+.forget label p {
+  margin-left: 8px;
+}
+.wrapper a {
+  color: #efefef;
+  text-decoration: none;
+}
+.wrapper a:hover {
+  text-decoration: underline;
+}
+button {
+  background: #fff;
+  color: #000;
+  font-weight: bolder;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 16px;
+  border: 2px solid transparent;
+  transition: 0.3s ease;
+}
+button:hover {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+.button-link {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  font-weight: bolder;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-radius: 3px;
+  font-size: 16px;
+  border: 2px solid transparent;
+  transition: 0.3s ease;
+  text-decoration: none;
+  margin-top: 10px;
+}
+.button-link:hover {
+  color: #fff;
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Register and return links */
+.register, .return {
+  text-align: center;
+  color: #fff;
+}
+.register {
+  margin-top: 30px;
+  margin-bottom: 40px;
+}
+.register a, .return a {
+  color: #f6eaea;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+.register a:hover, .return a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+.return {
+  margin-top: 70px;
+  padding-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .wrapper, .glass {
+    width: 90%;
+    padding: 20px;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .input-field input {
+    font-size: 14px;
+  }
+  button {
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+}
+
+[data-page] {
+    position: absolute;
+    width: 100%;
+    min-height: 100vh;
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+    transition: transform 0.5s ease-in, opacity 0.5s ease-in;
+    z-index: 10;
+    display: flex;                
+    align-items: center;          
+    justify-content: center;      
+}
+[data-page].active {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    z-index: 100;
+}
+
+[data-page="home"] {
+
+    color: hsl(90, 90%, 90%);
+}
+[data-page="other"] {
+   
+    color: hsl(270, 90%, 90%);
+}
